@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Bảng tổng hợp thông tin khách hàng, số lượng đơn hàng và tổng chi tiêu thực tế (LTV)."
+    columns:
+      - name: customer_id
+        description: "Khóa chính định danh duy nhất của từng khách hàng."
+        tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        description: "Tổng số đơn hàng đã đặt (tính cả đơn hoàn/hủy)."
+      - name: lifetime_value
+        description: "Tổng số tiền (USD) từ các giao dịch thanh toán thành công (status = success)."

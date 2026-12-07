@@ -1,0 +1,16 @@
+# Môi trường ảo & cache Python
+venv/
+__pycache__/
+*.py[cod]
+
+# File tự sinh của dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Database local (sẽ chạy setup_raw_data.py để tạo lại trên máy mới)
+*.duckdb*
+
+# Biến môi trường & secrets
+.env

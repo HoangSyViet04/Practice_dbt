@@ -1,0 +1,7 @@
+venv/
+*.duckdb*
+logs/
+target/
+dbt_packages/
+logs/
+.env

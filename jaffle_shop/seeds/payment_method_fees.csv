@@ -1,0 +1,4 @@
+payment_method,fee_rate
+credit_card,0.025
+bank_transfer,0.005
+coupon,0.0

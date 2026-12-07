@@ -1,0 +1,29 @@
+# dbt tích hợp sẵn 4 bài test kinh điển:
+# unique (không trùng), not_null (không trống), 
+# accepted_values (chỉ nhận giá trị trong danh sách), và relationships (kiểm tra khóa ngoại có khớp bảng cha không).
+version: 2 
+
+models: 
+  - name: stg_customers  # khai báo tên model_stg
+    columns:  
+    - name: customer_id   # khai báo tên cột 
+      tests:  # khai báo tên bài test 
+        - unique
+        - not_null
+    
+  - name: stg_orders
+    columns: 
+      - name: order_id
+        tests: 
+          - unique
+          - not_null
+          
+      - name: customer_id  
+        tests: 
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: order_status
+        tests:
+          - accepted_values: 
+              values: ['placed', 'shipped', 'return_pending','completed', 'returned']

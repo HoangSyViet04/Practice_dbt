@@ -1,0 +1,16 @@
+jaffle_shop:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'dev.duckdb'
+      threads: 4
+
+
+# Giải thích nhanh: File này bảo dbt rằng toàn bộ dữ liệu thực hành sẽ 
+# được đọc và ghi trực tiếp vào một file database cục bộ tên là 
+#dev.duckdb nằm ngay trong thư mục dự án của bạn.
+    prod:
+      type: duckdb
+      path: 'prod.duckdb'
+      threads: 4 
