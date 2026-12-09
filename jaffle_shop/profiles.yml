@@ -3,7 +3,8 @@ jaffle_shop:
   outputs:
     dev:
       type: duckdb
-      path: 'dev.duckdb'
+      path: 'warehouse.duckdb'
+      schema: dev_viet
       threads: 4
 
 
@@ -12,5 +13,6 @@ jaffle_shop:
 #dev.duckdb nằm ngay trong thư mục dự án của bạn.
     prod:
       type: duckdb
-      path: 'prod.duckdb'
+      path: 'warehouse.duckdb'
+      schema: analytics_prod
       threads: 4 

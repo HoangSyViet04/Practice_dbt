@@ -1,7 +1,7 @@
 import duckdb
 
 # Kết nối tới đúng file dev.duckdb đã khai báo trong profiles.yml
-con = duckdb.connect('dev.duckdb')
+con = duckdb.connect('warehouse.duckdb')
 
 # Tạo schema chứa dữ liệu thô (giả lập dữ liệu từ hệ thống vận hành đổ về)
 con.execute("CREATE SCHEMA IF NOT EXISTS raw;")
@@ -42,5 +42,5 @@ SELECT * FROM (VALUES
 ) AS t(id, order_id, payment_method, status, amount);
 """)
 
-print("Đã tạo xong 3 bảng raw trong dev.duckdb!")
+print("Đã tạo xong 3 bảng raw trong warehouse.duckdb!")
 con.close()

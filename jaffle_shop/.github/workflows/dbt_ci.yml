@@ -1,0 +1,33 @@
+name: dbt CI Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./jaffle_shop
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dbt-duckdb
+        run: pip install dbt-core dbt-duckdb
+
+      - name: Setup raw data
+        run: python setup_raw_data.py
+
+      - name: Run dbt build
+        run: dbt build --profiles-dir .
